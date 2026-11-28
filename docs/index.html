@@ -48,6 +48,20 @@
   .low .p { color:var(--good); }
   svg text { fill:var(--dim); font-size:10px; }
   .empty { color:var(--dim); text-align:center; padding:40px 0; }
+  .prog { padding:11px 2px; border-top:1px solid var(--line); }
+  .prog:first-of-type { border-top:0; }
+  .prog .top { display:flex; justify-content:space-between; gap:8px; }
+  .prog .n { font-weight:600; }
+  .prog .pts { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .prog .a { color:var(--dim); font-size:12.5px; }
+  .prog a { color:var(--accent); font-size:12.5px; text-decoration:none; }
+  .pill.dim { background:var(--line); color:var(--dim); }
+  .pill { margin-right:4px; }
+  details summary { cursor:pointer; color:var(--accent); font-size:13.5px; margin-top:10px; }
+  .bal { display:grid; grid-template-columns:1fr 110px; gap:6px 10px; align-items:center; margin-top:10px; font-size:13.5px; }
+  .bal input { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px;
+               padding:7px 8px; font:inherit; font-size:16px; text-align:right; width:100%; }
+  .note { color:var(--dim); font-size:12px; margin-top:10px; }
   footer { color:var(--dim); font-size:12px; text-align:center; margin-top:16px; }
 </style>
 </head>
@@ -104,6 +118,54 @@ function fareList() {
     </a>`).join("");
 }
 
+// ---- Pay with points ----
+let PTS = null, balOpen = null;
+document.addEventListener("toggle", e => { if (e.target.id === "balbox") balOpen = e.target.open; }, true);
+const GOOD_CPP = 1.5;   // cents per point that counts as a good redemption
+const k = n => n >= 1000 ? Math.round(n / 1000) + "k" : String(n);
+const balances = () => { try { return JSON.parse(localStorage.getItem("bkk_balances") || "{}"); } catch { return {}; } };
+
+function pointsCard(cash) {
+  if (!PTS) return "";
+  const bal = balances(), hasBal = Object.values(bal).some(v => v > 0);
+  const rows = PTS.programs.map(p => {
+    const cpp = (cash - p.taxes_rt) / p.points_rt * 100;
+    const reach = p.from ? p.from.reduce((s, c) => s + (bal[c] || 0), 0) : 0;
+    const cards = p.from ? p.from.map(c => PTS.currencies[c].replace(/ (Membership |Ultimate )?Rewards| miles| points| ThankYou/g, "")).join(", ") : p.from_note;
+    let have = "";
+    if (hasBal && p.from) have = reach >= p.points_rt
+      ? `<span class="pill good">You have enough (${k(reach)})</span>`
+      : `<span class="pill dim">You have ${k(reach)} · need ${k(p.points_rt - reach)} more</span>`;
+    return { cpp, html: `
+      <div class="prog">
+        <div class="top"><div class="n">${p.name}</div><div class="pts">${k(p.points_rt)} pts</div></div>
+        <div class="a">${p.fly} · + ~${usd(p.taxes_rt)} taxes · from: ${cards}</div>
+        <span class="pill ${cpp >= GOOD_CPP ? "good" : "warn"}">${cpp.toFixed(1)}¢ per point · ${cpp >= GOOD_CPP ? "points win" : "pay cash"}</span>${have}
+        <div><a href="${p.book}" target="_blank" rel="noopener">Check award seats →</a></div>
+      </div>` };
+  }).sort((a, b) => b.cpp - a.cpp);
+  return `
+    <section class="card">
+      <h2>Pay with points · round trip</h2>
+      <div class="sub" style="margin-bottom:6px">Compared with today's cheapest cash fare, ${usd(cash)}. Above ${GOOD_CPP}¢ per point = good use of points.</div>
+      ${rows.map(r => r.html).join("")}
+      <details id="balbox" ${(balOpen ?? !hasBal) ? "open" : ""}><summary>${hasBal ? "Edit" : "Enter"} your point balances</summary>
+        <div class="bal">${Object.entries(PTS.currencies).map(([c, label]) =>
+          `<label for="b_${c}">${label}</label><input id="b_${c}" data-c="${c}" inputmode="numeric" placeholder="0" value="${bal[c] || ""}">`).join("")}</div>
+        <div class="note">Saved only on this phone.</div>
+      </details>
+      <div class="note">${PTS.note} Free open-seat search covers only the next 2 months; for Mar–Apr check each airline's site or <a href="${PTS.seat_search}" target="_blank" rel="noopener" style="color:var(--accent)">seats.aero</a>. Prices as of ${PTS.updated}.</div>
+    </section>`;
+}
+
+document.addEventListener("change", e => {
+  if (!e.target.dataset?.c) return;
+  const bal = balances(), v = parseInt(e.target.value.replace(/[^\d]/g, ""), 10);
+  if (v > 0) bal[e.target.dataset.c] = v; else delete bal[e.target.dataset.c];
+  localStorage.setItem("bkk_balances", JSON.stringify(bal));
+  render();
+});
+
 function render() {
   const d = DATA, best = d.latest.fares[0], ever = d.best_ever, t = d.config.target_price;
   const prev = d.runs.length > 1 ? d.runs.at(-2).cheapest : null;
@@ -127,6 +189,7 @@ function render() {
         ${Object.entries(months).sort().map(([m, p]) => `<div><span class="k">${new Date(m + "-15").toLocaleDateString("en-US",{month:"long"})}</span> <b>${usd(p)}</b></div>`).join("")}</div>
     </div>
     <section class="card"><h2>Cheapest fare per check</h2>${chart(d.runs)}</section>
+    ${pointsCard(best.price)}
     <section class="card">
       <h2>All fares this check</h2>
       <div class="tabs">${["all", ...d.config.origins, "date"].map(v =>
@@ -140,6 +203,7 @@ async function load() {
   try {
     const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
     DATA = await r.json();
+    try { PTS = await (await fetch("points.json?t=" + Date.now(), { cache: "no-store" })).json(); } catch { PTS = null; }
     if (!DATA.latest?.fares?.length) throw 0;
     render();
   } catch { $("#app").innerHTML = `<div class="empty">No fares yet — the first scan hasn't been published.</div>`; }

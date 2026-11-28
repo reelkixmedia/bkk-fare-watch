@@ -1,0 +1,65 @@
+{
+  "updated": "2026-11-28",
+  "note": "Published saver prices, business class, round trip, 1 person. Taxes are rough estimates. Seats must be available at saver level.",
+  "currencies": {
+    "amex": "Amex Membership Rewards",
+    "chase": "Chase Ultimate Rewards",
+    "capone": "Capital One miles",
+    "citi": "Citi ThankYou",
+    "bilt": "Bilt Rewards",
+    "alaska": "Alaska / Atmos points",
+    "aa": "American AAdvantage miles"
+  },
+  "programs": [
+    {
+      "name": "Alaska Atmos Rewards",
+      "fly": "Cathay Pacific via Hong Kong",
+      "points_rt": 100000,
+      "taxes_rt": 150,
+      "from": ["alaska"],
+      "book": "https://www.alaskaair.com/"
+    },
+    {
+      "name": "Alaska Atmos Rewards",
+      "fly": "Japan Airlines via Tokyo",
+      "points_rt": 130000,
+      "taxes_rt": 150,
+      "from": ["alaska"],
+      "book": "https://www.alaskaair.com/"
+    },
+    {
+      "name": "American AAdvantage",
+      "fly": "JAL or Cathay Pacific",
+      "points_rt": 140000,
+      "taxes_rt": 150,
+      "from": ["aa"],
+      "book": "https://www.aa.com/booking/find-flights?redeemMiles=true"
+    },
+    {
+      "name": "Avianca LifeMiles",
+      "fly": "EVA, ANA or Thai",
+      "points_rt": 156000,
+      "taxes_rt": 250,
+      "from": ["amex", "capone", "citi", "bilt"],
+      "book": "https://www.lifemiles.com/"
+    },
+    {
+      "name": "Air Canada Aeroplan",
+      "fly": "EVA, ANA or Thai",
+      "points_rt": 205000,
+      "taxes_rt": 250,
+      "from": ["amex", "chase", "capone", "bilt"],
+      "book": "https://www.aircanada.com/aeroplan/redeem/"
+    },
+    {
+      "name": "Emirates Skywards",
+      "fly": "Emirates via Dubai",
+      "points_rt": 210000,
+      "taxes_rt": 900,
+      "from": null,
+      "from_note": "Several bank cards transfer, ratios vary",
+      "book": "https://www.emirates.com/"
+    }
+  ],
+  "seat_search": "https://seats.aero/"
+}
