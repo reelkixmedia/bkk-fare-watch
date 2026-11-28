@@ -1,0 +1,5 @@
+config.json
+tracker.log
+__pycache__/
+run_tracker.bat
+scheduler.out
