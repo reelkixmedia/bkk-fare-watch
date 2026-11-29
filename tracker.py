@@ -12,6 +12,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import bonuses
 from fast_flights import FlightQuery, Passengers, create_query, get_flights
 
 ROOT = Path(__file__).resolve().parent
@@ -77,7 +78,7 @@ def notify(title, body, url=None, priority="high"):
 
 def publish():
     try:
-        subprocess.run(["git", "add", "docs/data.json"], cwd=ROOT, check=True, creationflags=NOWIN)
+        subprocess.run(["git", "add", "docs/data.json", "docs/bonuses.json"], cwd=ROOT, check=True, creationflags=NOWIN)
         r = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT, creationflags=NOWIN)
         if r.returncode == 0:
             return
@@ -93,6 +94,7 @@ def main():
     push = CFG.get("publish_to_github") and "--no-push" not in sys.argv
     data = json.loads(DATA.read_text()) if DATA.exists() else {"runs": [], "best_ever": None}
     prev_best = (data.get("best_ever") or {}).get("price")
+    bonuses.check(notify, log)
 
     fares, failed = [], 0
     for origin in CFG["origins"]:
@@ -109,6 +111,8 @@ def main():
 
     if not fares:
         log(f"scan got no fares ({failed} errors)")
+        if push:
+            publish()  # still ship any bonus update
         if failed:
             notify("Flight tracker problem", f"Scan got 0 fares, {failed} errors. Google may be blocking.",
                    priority="default")

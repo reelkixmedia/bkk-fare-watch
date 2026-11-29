@@ -1,0 +1,107 @@
+{
+ "checked": "2026-11-29T17:46",
+ "source": "https://frequentmiler.com/current-point-transfer-bonuses/",
+ "active": [
+  {
+   "card": "amex",
+   "to": "Virgin Atlantic Flying Club",
+   "program": null,
+   "pct": 30,
+   "up_to": false,
+   "details": "30% transfer bonus from Amex Membership Rewards to Virgin Atlantic Flying Club",
+   "start": "2026-11-02",
+   "end": "2026-11-30"
+  },
+  {
+   "card": "chase",
+   "to": "British Airways Avios",
+   "program": "qatar",
+   "pct": 30,
+   "up_to": false,
+   "details": "30% transfer bonus from Chase Ultimate Rewards to British Airways Avios",
+   "start": "2026-11-01",
+   "end": "2026-12-01"
+  },
+  {
+   "card": "chase",
+   "to": "Iberia Avios",
+   "program": null,
+   "pct": 30,
+   "up_to": false,
+   "details": "30% transfer bonus from Chase Ultimate Rewards to Iberia Avios",
+   "start": "2026-11-01",
+   "end": "2026-12-01"
+  },
+  {
+   "card": "chase",
+   "to": "Aer Lingus Avios",
+   "program": null,
+   "pct": 30,
+   "up_to": false,
+   "details": "30% transfer bonus from Chase Ultimate Rewards to Aer Lingus Avios",
+   "start": "2026-11-01",
+   "end": "2026-12-01"
+  },
+  {
+   "card": "chase",
+   "to": "IHG",
+   "program": null,
+   "pct": 80,
+   "up_to": false,
+   "details": "80% transfer bonus from Chase Ultimate Rewards to IHG",
+   "start": "2026-11-01",
+   "end": "2026-12-03"
+  },
+  {
+   "card": "chase",
+   "to": "Wyndham",
+   "program": null,
+   "pct": 30,
+   "up_to": false,
+   "details": "30% transfer bonus from Chase Ultimate Rewards to Wyndham",
+   "start": "2026-11-01",
+   "end": "2026-12-03"
+  },
+  {
+   "card": "amex",
+   "to": "Marriott Bonvoy",
+   "program": null,
+   "pct": 35,
+   "up_to": false,
+   "details": "35% transfer bonus from Amex Membership Rewards to Marriott Bonvoy",
+   "start": "2026-10-20",
+   "end": "2026-12-10"
+  },
+  {
+   "card": "amex",
+   "to": "Avianca LifeMiles",
+   "program": "lifemiles",
+   "pct": 10,
+   "up_to": false,
+   "details": "10% transfer bonus from Amex Membership Rewards to Avianca LifeMiles",
+   "start": "2026-11-16",
+   "end": "2026-12-16"
+  },
+  {
+   "card": "chase",
+   "to": "Virgin Atlantic Flying Club",
+   "program": null,
+   "pct": 40,
+   "up_to": false,
+   "details": "40% transfer bonus from Chase Ultimate Rewards to Virgin Atlantic Flying Club",
+   "start": "2026-11-17",
+   "end": "2026-12-30"
+  }
+ ],
+ "seen": [
+  "amex|Avianca LifeMiles|2026-11-16",
+  "amex|Marriott Bonvoy|2026-10-20",
+  "amex|Virgin Atlantic Flying Club|2026-11-02",
+  "chase|Aer Lingus Avios|2026-11-01",
+  "chase|British Airways Avios|2026-11-01",
+  "chase|IHG|2026-11-01",
+  "chase|Iberia Avios|2026-11-01",
+  "chase|Virgin Atlantic Flying Club|2026-11-17",
+  "chase|Wyndham|2026-11-01"
+ ]
+}

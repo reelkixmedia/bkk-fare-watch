@@ -6,7 +6,7 @@
     "chase": { "name": "Chase Ultimate Rewards", "short": "Chase",
                "note": "Chase moves 1:1 in 1,000s, mostly instant (Singapore takes 1–2 days)." },
     "amex": { "name": "Amex Membership Rewards", "short": "Amex",
-              "note": "Amex moves in 1,000s. Promo now: LifeMiles gets 15% extra until Dec 16 (not counted here). ANA takes ~2 days." },
+              "note": "Amex moves in 1,000s. ANA takes ~2 days. Active bonuses are added automatically." },
     "marriott": { "name": "Marriott Bonvoy", "short": "Marriott",
                   "note": "Marriott is 3:1, plus 5,000 bonus miles per 60,000 moved in one go (60k → 25k). Takes 1–5 days. Try 60,000 or 120,000." }
   },

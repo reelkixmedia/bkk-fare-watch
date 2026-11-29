@@ -64,6 +64,7 @@
   .plan { margin-top:6px; padding:8px 10px; background:var(--bg); border-radius:9px; font-size:13px; }
   .plan .pill { margin-top:6px; }
   .faded { opacity:.55; }
+  .bon { color:var(--good); font-weight:600; }
   .pts small { color:var(--dim); font-weight:400; font-size:11px; margin-left:2px; }
   .mrow { display:flex; justify-content:space-between; gap:10px; padding:10px 2px; border-top:1px solid var(--line); }
   .mrow .n { font-weight:600; }
@@ -146,19 +147,25 @@ function fareList() {
 }
 
 // ---- Pay with points + transfer calculator ----
-let PTS = null, balOpen = null, mock = { card: null, amt: null };
+let PTS = null, BON = null, balOpen = null, mock = { card: null, amt: null };
 document.addEventListener("toggle", e => { if (e.target.id === "balbox") balOpen = e.target.open; }, true);
 const GOOD_CPP = 1.5;   // cents per point that counts as a good redemption
 const k = n => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace(/\.0$/, "") + "k" : String(n);
 const num = n => Math.round(n).toLocaleString("en-US");
 const balances = () => { try { return JSON.parse(localStorage.getItem("bkk_balances") || "{}"); } catch { return {}; } };
-const ratioTxt = t => t.label || (t.r === 1 ? "1:1" : `${t.from}:${t.to}`);
+const today = new Date().toISOString().slice(0, 10);
+const bonusFor = (card, prog) => (BON?.active || []).find(b => b.card === card && b.program === prog && b.pct && (!b.end || b.end >= today));
+const shortDate = d => new Date(d + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const ratioTxt0 = t => t.label || (t.from === t.to ? "1:1" : `${t.from}:${t.to}`);
+const ratioTxt = (t, card, prog) => { const b = card && bonusFor(card, prog);
+  return ratioTxt0(t) + (b ? ` <span class="bon">+${b.pct}% bonus till ${shortDate(b.end)}</span>` : ""); };
 
 // Miles you get in `prog` by sending `pts` points from `card`
 function milesFrom(card, prog, pts) {
   const t = PTS.transfers[card]?.[prog];
   if (!t || pts < t.min) return 0;
-  let m = Math.floor(pts * t.to / t.from);
+  const promo = bonusFor(card, prog);
+  let m = Math.floor(pts * t.to / t.from * (promo ? 1 + promo.pct / 100 : 1));
   if (t.bonus) m += t.bonus.miles * Math.floor(pts / t.bonus.per);
   return m;
 }
@@ -198,7 +205,7 @@ function awardRow(a, cash, bal, hasBal) {
   const cpp = (cash - a.taxes_rt) / a.rt * 100;
   const srcs = sourcesFor(a.program);
   const via = srcs.length
-    ? srcs.map(c => `${PTS.cards[c].short} ${ratioTxt(PTS.transfers[c][a.program])}`).join(" · ")
+    ? srcs.map(c => `${PTS.cards[c].short} ${ratioTxt(PTS.transfers[c][a.program], c, a.program)}`).join(" · ")
     : "None of your cards transfer here";
   let planHtml = "";
   if (hasBal && srcs.length) {
@@ -233,7 +240,7 @@ function mockCard(bal) {
       : `<span class="pill dim">${num(best.rt - miles)} short of round trip</span>`;
     return { miles, best, html: `
       <div class="mrow"><div><div class="n">${PTS.programs[prog].name}</div>
-        <div class="a">${ratioTxt(PTS.transfers[card][prog])} · ${best ? best.fly : ""}</div>${cover}</div>
+        <div class="a">${ratioTxt(PTS.transfers[card][prog], card, prog)} · ${best ? best.fly : ""}</div>${cover}</div>
         <div class="pts">${num(miles)}<small>miles</small></div></div>` };
   }).sort((a, b) => (!!b.best - !!a.best) || ((b.best ? b.miles / b.best.rt : 0) - (a.best ? a.miles / a.best.rt : 0)) || b.miles - a.miles);
   return `
@@ -248,6 +255,26 @@ function mockCard(bal) {
       </div>
       ${PTS.cards[card].note ? `<div class="note" style="margin:0 0 6px">${PTS.cards[card].note}</div>` : ""}
       ${rows.map(r => r.html).join("")}
+    </section>`;
+}
+
+function bonusCard() {
+  if (!BON || !PTS) return "";
+  const act = BON.active.filter(b => !b.end || b.end >= today)
+    .sort((a, b) => (!!b.program - !!a.program) || (a.end || "").localeCompare(b.end || ""));
+  const name = c => PTS.cards[c]?.short || c;
+  const row = b => `
+    <div class="mrow ${b.program ? "" : "faded"}"><div>
+      <div class="n">${name(b.card)} → ${b.to}</div>
+      <div class="a">${b.program ? (b.to.includes("British") ? "Usable for Qatar Qsuites to Bangkok" : "Usable for Bangkok") : "Not useful for this trip"} · ends ${b.end ? shortDate(b.end) : "?"}</div></div>
+      <div class="pts" style="color:${b.program ? "var(--good)" : "inherit"}">${b.up_to ? "up to " : ""}+${b.pct ?? "?"}%</div></div>`;
+  const useful = act.filter(b => b.program);
+  return `
+    <section class="card">
+      <h2>Transfer bonuses now</h2>
+      <div class="sub">${useful.length ? `${useful.length} useful for Bangkok, already counted in the numbers below.` : "None useful for Bangkok right now."} You get a phone alert when a new one starts.</div>
+      ${act.map(row).join("") || `<div class="a" style="padding:10px 0">No bonuses running on your cards.</div>`}
+      <div class="note">From <a href="${BON.source}" target="_blank" rel="noopener" style="color:var(--accent)">Frequent Miler's bonus list</a> · checked ${ago(BON.checked)}</div>
     </section>`;
 }
 
@@ -311,6 +338,7 @@ function render() {
         ${Object.entries(months).sort().map(([m, p]) => `<div><span class="k">${new Date(m + "-15").toLocaleDateString("en-US",{month:"long"})}</span> <b>${usd(p)}</b></div>`).join("")}</div>
     </div>
     <section class="card"><h2>Cheapest fare per check</h2>${chart(d.runs)}</section>
+    ${bonusCard()}
     ${pointsCard(best.price)}
     <section class="card">
       <h2>All fares this check</h2>
@@ -326,6 +354,7 @@ async function load() {
     const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
     DATA = await r.json();
     try { PTS = await (await fetch("points.json?t=" + Date.now(), { cache: "no-store" })).json(); } catch { PTS = null; }
+    try { BON = await (await fetch("bonuses.json?t=" + Date.now(), { cache: "no-store" })).json(); } catch { BON = null; }
     if (!DATA.latest?.fares?.length) throw 0;
     render();
   } catch { $("#app").innerHTML = `<div class="empty">No fares yet — the first scan hasn't been published.</div>`; }
