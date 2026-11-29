@@ -48,6 +48,19 @@
   .low .p { color:var(--good); }
   svg text { fill:var(--dim); font-size:10px; }
   .empty { color:var(--dim); text-align:center; padding:40px 0; }
+  .upd { display:flex; align-items:center; gap:8px; flex:none; }
+  .upd .sub { white-space:nowrap; }
+  header > div:first-child { min-width:0; }
+  header { align-items:center; gap:10px; }
+  #refresh { background:var(--card); border:1px solid var(--line); color:var(--accent); border-radius:50%;
+             width:38px; height:38px; display:grid; place-items:center; padding:0; cursor:pointer; flex:none; }
+  #refresh:active { background:var(--line); }
+  #refresh.spin svg { animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .toast { position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+           background:var(--line); color:var(--text); padding:8px 14px; border-radius:99px; font-size:13px;
+           opacity:0; transition:opacity .25s; pointer-events:none; }
+  .toast.show { opacity:1; }
   .prog { padding:11px 2px; border-top:1px solid var(--line); }
   .prog:first-of-type { border-top:0; }
   .prog .top { display:flex; justify-content:space-between; gap:8px; }
@@ -68,7 +81,12 @@
 <body>
 <header>
   <div><h1>TPA / MCO → BKK</h1><div class="sub" id="trip">Business class</div></div>
-  <div class="sub" id="updated"></div>
+  <div class="upd">
+    <div class="sub" style="text-align:right"><span id="updated"></span><br><span id="next"></span></div>
+    <button id="refresh" aria-label="Refresh fares" title="Refresh">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+    </button>
+  </div>
 </header>
 <main id="app"><div class="empty">Loading fares…</div></main>
 <footer>Tap a fare to open it in Google Flights · checks every 2 hours</footer>
@@ -171,7 +189,10 @@ function render() {
   const prev = d.runs.length > 1 ? d.runs.at(-2).cheapest : null;
   const change = prev ? best.price - prev : 0;
   $("#updated").textContent = "Updated " + ago(d.latest.time);
-  $("#trip").textContent = `Business · ${d.config.trip === "round-trip" ? "round trip" : "one way"} · ${d.config.adults} adult · Mar–Apr`;
+  // Scans start on even hours and take ~8 min to reach the app
+  const nx = new Date(); nx.setMinutes(10, 0, 0); nx.setHours(nx.getHours() + (nx.getHours() % 2 ? 1 : (nx <= new Date() ? 2 : 0)));
+  $("#next").textContent = "Next ~" + nx.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  $("#trip").textContent = `Business · ${d.config.trip === "round-trip" ? "round trip" : "one way"} · Mar–Apr`;
   const months = {}; d.latest.fares.forEach(f => { const m = f.depart.slice(0, 7); months[m] = Math.min(months[m] ?? 1e9, f.price); });
   $("#app").innerHTML = `
     <section class="card hero">
@@ -208,8 +229,21 @@ async function load() {
     render();
   } catch { $("#app").innerHTML = `<div class="empty">No fares yet — the first scan hasn't been published.</div>`; }
 }
+function toast(msg) {
+  let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.append(t); }
+  t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
+}
+async function refresh(manual) {
+  const btn = $("#refresh"), before = DATA?.latest?.time;
+  btn.classList.add("spin"); btn.disabled = true;
+  await Promise.all([load(), new Promise(r => setTimeout(r, 600))]);
+  btn.classList.remove("spin"); btn.disabled = false;
+  if (manual) toast(DATA?.latest?.time !== before ? "New prices loaded" : "Up to date: no new check yet");
+}
+$("#refresh").onclick = () => refresh(true);
 load();
 document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load());
+setInterval(() => document.visibilityState === "visible" && load(), 5 * 60 * 1000);
 </script>
 </body>
 </html>

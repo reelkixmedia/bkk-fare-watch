@@ -19,11 +19,13 @@ CFG = json.loads((ROOT / "config.json").read_text())
 APP = ROOT / "docs"            # GitHub Pages folder (the phone app)
 DATA = APP / "data.json"       # history + latest scan, read by the app
 LOG = ROOT / "tracker.log"
+NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # no console flashes when run hidden
 
 
 def log(msg):
     line = f"{datetime.now():%Y-%m-%d %H:%M:%S} {msg}"
-    print(line)
+    if sys.stdout:
+        print(line)
     with LOG.open("a", encoding="utf-8") as f:
         f.write(line + "\n")
 
@@ -75,13 +77,13 @@ def notify(title, body, url=None, priority="high"):
 
 def publish():
     try:
-        subprocess.run(["git", "add", "docs/data.json"], cwd=ROOT, check=True)
-        r = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+        subprocess.run(["git", "add", "docs/data.json"], cwd=ROOT, check=True, creationflags=NOWIN)
+        r = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT, creationflags=NOWIN)
         if r.returncode == 0:
             return
         subprocess.run(["git", "commit", "-m", f"scan {datetime.now():%Y-%m-%d %H:%M}"], cwd=ROOT,
-                       check=True, capture_output=True)
-        subprocess.run(["git", "push", "-q"], cwd=ROOT, check=True, capture_output=True)
+                       check=True, capture_output=True, creationflags=NOWIN)
+        subprocess.run(["git", "push", "-q"], cwd=ROOT, check=True, capture_output=True, creationflags=NOWIN)
         log("published to phone app")
     except Exception as e:
         log(f"publish failed: {e}")
@@ -145,4 +147,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        log(f"CRASH: {e!r}")
+        raise
