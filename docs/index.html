@@ -61,6 +61,15 @@
            background:var(--line); color:var(--text); padding:8px 14px; border-radius:99px; font-size:13px;
            opacity:0; transition:opacity .25s; pointer-events:none; }
   .toast.show { opacity:1; }
+  .plan { margin-top:6px; padding:8px 10px; background:var(--bg); border-radius:9px; font-size:13px; }
+  .plan .pill { margin-top:6px; }
+  .faded { opacity:.55; }
+  .pts small { color:var(--dim); font-weight:400; font-size:11px; margin-left:2px; }
+  .mrow { display:flex; justify-content:space-between; gap:10px; padding:10px 2px; border-top:1px solid var(--line); }
+  .mrow .n { font-weight:600; }
+  .mrow .a { color:var(--dim); font-size:12.5px; }
+  .mrow .pts { font-weight:700; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .mrow .pts small { display:block; }
   .prog { padding:11px 2px; border-top:1px solid var(--line); }
   .prog:first-of-type { border-top:0; }
   .prog .top { display:flex; justify-content:space-between; gap:8px; }
@@ -136,52 +145,144 @@ function fareList() {
     </a>`).join("");
 }
 
-// ---- Pay with points ----
-let PTS = null, balOpen = null;
+// ---- Pay with points + transfer calculator ----
+let PTS = null, balOpen = null, mock = { card: null, amt: null };
 document.addEventListener("toggle", e => { if (e.target.id === "balbox") balOpen = e.target.open; }, true);
 const GOOD_CPP = 1.5;   // cents per point that counts as a good redemption
-const k = n => n >= 1000 ? Math.round(n / 1000) + "k" : String(n);
+const k = n => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace(/\.0$/, "") + "k" : String(n);
+const num = n => Math.round(n).toLocaleString("en-US");
 const balances = () => { try { return JSON.parse(localStorage.getItem("bkk_balances") || "{}"); } catch { return {}; } };
+const ratioTxt = t => t.label || (t.r === 1 ? "1:1" : `${t.from}:${t.to}`);
 
-function pointsCard(cash) {
-  if (!PTS) return "";
-  const bal = balances(), hasBal = Object.values(bal).some(v => v > 0);
-  const rows = PTS.programs.map(p => {
-    const cpp = (cash - p.taxes_rt) / p.points_rt * 100;
-    const reach = p.from ? p.from.reduce((s, c) => s + (bal[c] || 0), 0) : 0;
-    const cards = p.from ? p.from.map(c => PTS.currencies[c].replace(/ (Membership |Ultimate )?Rewards| miles| points| ThankYou/g, "")).join(", ") : p.from_note;
-    let have = "";
-    if (hasBal && p.from) have = reach >= p.points_rt
-      ? `<span class="pill good">You have enough (${k(reach)})</span>`
-      : `<span class="pill dim">You have ${k(reach)} · need ${k(p.points_rt - reach)} more</span>`;
-    return { cpp, html: `
-      <div class="prog">
-        <div class="top"><div class="n">${p.name}</div><div class="pts">${k(p.points_rt)} pts</div></div>
-        <div class="a">${p.fly} · + ~${usd(p.taxes_rt)} taxes · from: ${cards}</div>
-        <span class="pill ${cpp >= GOOD_CPP ? "good" : "warn"}">${cpp.toFixed(1)}¢ per point · ${cpp >= GOOD_CPP ? "points win" : "pay cash"}</span>${have}
-        <div><a href="${p.book}" target="_blank" rel="noopener">Check award seats →</a></div>
-      </div>` };
-  }).sort((a, b) => b.cpp - a.cpp);
+// Miles you get in `prog` by sending `pts` points from `card`
+function milesFrom(card, prog, pts) {
+  const t = PTS.transfers[card]?.[prog];
+  if (!t || pts < t.min) return 0;
+  let m = Math.floor(pts * t.to / t.from);
+  if (t.bonus) m += t.bonus.miles * Math.floor(pts / t.bonus.per);
+  return m;
+}
+// Smallest valid transfer from `card` that yields at least `miles`
+function pointsFor(card, prog, miles) {
+  const t = PTS.transfers[card]?.[prog];
+  if (!t) return Infinity;
+  let p = Math.max(t.min, Math.ceil(miles * t.from / t.to / t.step) * t.step);
+  if (t.bonus) {  // bonus can make fewer points enough
+    while (p - t.step >= t.min && milesFrom(card, prog, p - t.step) >= miles) p -= t.step;
+  }
+  while (milesFrom(card, prog, p) < miles) p += t.step;
+  return p;
+}
+// Cards that can reach `prog`, best ratio first
+const sourcesFor = prog => Object.keys(PTS.cards).filter(c => PTS.transfers[c]?.[prog])
+  .sort((a, b) => milesFrom(b, prog, 120000) - milesFrom(a, prog, 120000));
+
+// Plan transfers to cover `need` miles in `prog` from the balances
+function plan(prog, need, bal) {
+  let left = need; const steps = [];
+  for (const c of sourcesFor(prog)) {
+    if (left <= 0) break;
+    const t = PTS.transfers[c][prog], have = bal[c] || 0;
+    if (have < t.min) continue;
+    const maxUse = t.min + Math.floor((have - t.min) / t.step) * t.step;
+    const use = Math.min(pointsFor(c, prog, left), maxUse);
+    const got = milesFrom(c, prog, use);
+    if (got <= 0) continue;
+    steps.push({ card: c, use, got }); left -= got;
+  }
+  return { steps, short: Math.max(left, 0) };
+}
+
+function awardRow(a, cash, bal, hasBal) {
+  const prog = PTS.programs[a.program];
+  const cpp = (cash - a.taxes_rt) / a.rt * 100;
+  const srcs = sourcesFor(a.program);
+  const via = srcs.length
+    ? srcs.map(c => `${PTS.cards[c].short} ${ratioTxt(PTS.transfers[c][a.program])}`).join(" · ")
+    : "None of your cards transfer here";
+  let planHtml = "";
+  if (hasBal && srcs.length) {
+    const p = plan(a.program, a.rt, bal);
+    planHtml = `<div class="plan">${p.steps.map(s =>
+      `<div>Move <b>${num(s.use)}</b> ${PTS.cards[s.card].short} → <b>${num(s.got)}</b> ${prog.short}</div>`).join("")}
+      ${p.short ? `<span class="pill dim">Short ${num(p.short)} miles for round trip${a.ow && !plan(a.program, a.ow, bal).short ? " · one way covered" : ""}</span>`
+                : `<span class="pill good">Round trip covered</span>`}</div>`;
+  }
+  return { cpp, reach: srcs.length > 0, html: `
+    <div class="prog ${srcs.length ? "" : "faded"}">
+      <div class="top"><div class="n">${prog.name}</div><div class="pts">${k(a.rt)} <small>RT</small></div></div>
+      <div class="a">${a.fly} · ${a.ow ? k(a.ow) + " one way · " : ""}+ ~${usd(a.taxes_rt)} taxes RT${a.dynamic ? " · price varies" : ""}</div>
+      <div class="a">From your cards: ${via}</div>
+      <span class="pill ${cpp >= GOOD_CPP ? "good" : "warn"}">${cpp.toFixed(1)}¢ per point · ${cpp >= GOOD_CPP ? "points win" : "pay cash"}</span>
+      ${a.note ? `<div class="a" style="margin-top:4px">${a.note}</div>` : ""}
+      ${planHtml}
+      <div><a href="${prog.book}" target="_blank" rel="noopener">Check award seats →</a></div>
+    </div>` };
+}
+
+function mockCard(bal) {
+  const cards = Object.keys(PTS.cards);
+  const card = mock.card || cards.find(c => bal[c]) || cards[0];
+  const amt = mock.amt ?? bal[card] ?? 100000;
+  const rows = Object.keys(PTS.transfers[card] || {}).map(prog => {
+    const miles = milesFrom(card, prog, amt), aw = PTS.awards.filter(a => a.program === prog);
+    const best = aw.length ? aw.reduce((x, y) => x.rt < y.rt ? x : y) : null;
+    let cover = `<span class="a">No Bangkok business option tracked</span>`;
+    if (best) cover = miles >= best.rt ? `<span class="pill good">Round trip ✓</span>`
+      : best.ow && miles >= best.ow ? `<span class="pill warn">One way ✓</span>`
+      : `<span class="pill dim">${num(best.rt - miles)} short of round trip</span>`;
+    return { miles, best, html: `
+      <div class="mrow"><div><div class="n">${PTS.programs[prog].name}</div>
+        <div class="a">${ratioTxt(PTS.transfers[card][prog])} · ${best ? best.fly : ""}</div>${cover}</div>
+        <div class="pts">${num(miles)}<small>miles</small></div></div>` };
+  }).sort((a, b) => (!!b.best - !!a.best) || ((b.best ? b.miles / b.best.rt : 0) - (a.best ? a.miles / a.best.rt : 0)) || b.miles - a.miles);
   return `
     <section class="card">
-      <h2>Pay with points · round trip</h2>
-      <div class="sub" style="margin-bottom:6px">Compared with today's cheapest cash fare, ${usd(cash)}. Above ${GOOD_CPP}¢ per point = good use of points.</div>
+      <h2>Mock transfer</h2>
+      <div class="sub">Try an amount and see what it turns into. Nothing is actually moved.</div>
+      <div class="tabs" style="margin-top:10px">${cards.map(c =>
+        `<button class="${c === card ? "on" : ""}" data-mock="${c}">${PTS.cards[c].short}</button>`).join("")}</div>
+      <div class="bal" style="grid-template-columns:1fr 140px;margin:0 0 6px">
+        <label for="mockamt">${PTS.cards[card].name} to move</label>
+        <input id="mockamt" inputmode="numeric" value="${amt}">
+      </div>
+      ${PTS.cards[card].note ? `<div class="note" style="margin:0 0 6px">${PTS.cards[card].note}</div>` : ""}
       ${rows.map(r => r.html).join("")}
-      <details id="balbox" ${(balOpen ?? !hasBal) ? "open" : ""}><summary>${hasBal ? "Edit" : "Enter"} your point balances</summary>
-        <div class="bal">${Object.entries(PTS.currencies).map(([c, label]) =>
-          `<label for="b_${c}">${label}</label><input id="b_${c}" data-c="${c}" inputmode="numeric" placeholder="0" value="${bal[c] || ""}">`).join("")}</div>
-        <div class="note">Saved only on this phone.</div>
-      </details>
-      <div class="note">${PTS.note} Free open-seat search covers only the next 2 months; for Mar–Apr check each airline's site or <a href="${PTS.seat_search}" target="_blank" rel="noopener" style="color:var(--accent)">seats.aero</a>. Prices as of ${PTS.updated}.</div>
     </section>`;
 }
 
+function pointsCard(cash) {
+  if (!PTS) return "";
+  const bal = balances(), hasBal = Object.keys(PTS.cards).some(c => bal[c] > 0);
+  const rows = PTS.awards.map(a => awardRow(a, cash, bal, hasBal))
+    .sort((a, b) => (b.reach - a.reach) || (b.cpp - a.cpp));
+  return `
+    <section class="card">
+      <h2>Pay with points · round trip</h2>
+      <div class="sub" style="margin-bottom:6px">Compared with today's cheapest cash fare, ${usd(cash)}. Above ${GOOD_CPP}¢ per point = good use of points.${hasBal ? " Moves below use the best ratio first." : ""}</div>
+      <details id="balbox" ${(balOpen ?? !hasBal) ? "open" : ""}><summary>${hasBal ? "Edit" : "Enter"} your point balances</summary>
+        <div class="bal">${Object.entries(PTS.cards).map(([c, v]) =>
+          `<label for="b_${c}">${v.name}</label><input id="b_${c}" data-c="${c}" inputmode="numeric" placeholder="0" value="${bal[c] || ""}">`).join("")}</div>
+        <div class="note">Saved only on this phone.</div>
+      </details>
+      ${rows.map(r => r.html).join("")}
+      <div class="note">${PTS.note} Free open-seat search covers only the next 2 months; for Mar–Apr check each airline's site or <a href="${PTS.seat_search}" target="_blank" rel="noopener" style="color:var(--accent)">seats.aero</a>. Prices and ratios as of ${PTS.updated}.</div>
+    </section>
+    ${mockCard(bal)}`;
+}
+
 document.addEventListener("change", e => {
+  if (e.target.id === "mockamt") { mock.amt = parseInt(e.target.value.replace(/[^\d]/g, ""), 10) || 0; render(); return; }
   if (!e.target.dataset?.c) return;
   const bal = balances(), v = parseInt(e.target.value.replace(/[^\d]/g, ""), 10);
   if (v > 0) bal[e.target.dataset.c] = v; else delete bal[e.target.dataset.c];
   localStorage.setItem("bkk_balances", JSON.stringify(bal));
+  mock.amt = null;
   render();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-mock]");
+  if (b) { mock.card = b.dataset.mock; mock.amt = null; render(); }
 });
 
 function render() {
@@ -217,7 +318,7 @@ function render() {
         `<button class="${v === view ? "on" : ""}" data-v="${v}">${v === "all" ? "Cheapest" : v === "date" ? "By date" : v}</button>`).join("")}</div>
       <div id="list">${fareList()}</div>
     </section>`;
-  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
+  document.querySelectorAll(".tabs button[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
 }
 
 async function load() {

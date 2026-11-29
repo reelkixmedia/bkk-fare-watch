@@ -1,65 +1,73 @@
 {
-  "updated": "2026-11-28",
-  "note": "Published saver prices, business class, round trip, 1 person. Taxes are rough estimates. Seats must be available at saver level.",
-  "currencies": {
-    "amex": "Amex Membership Rewards",
-    "chase": "Chase Ultimate Rewards",
-    "capone": "Capital One miles",
-    "citi": "Citi ThankYou",
-    "bilt": "Bilt Rewards",
-    "alaska": "Alaska / Atmos points",
-    "aa": "American AAdvantage miles"
+  "updated": "2026-11-29",
+  "note": "Lowest published business award prices from Florida, 1 person. Taxes are rough estimates. Seats must be open at that price. Not worth it for this route: Emirates (Chase dropped it), Etihad (Amex dropped it), Flying Blue (high fees), British Airways, Virgin Atlantic.",
+  "seat_search": "https://seats.aero/",
+  "cards": {
+    "chase": { "name": "Chase Ultimate Rewards", "short": "Chase",
+               "note": "Chase moves 1:1 in 1,000s, mostly instant (Singapore takes 1–2 days)." },
+    "amex": { "name": "Amex Membership Rewards", "short": "Amex",
+              "note": "Amex moves in 1,000s. Promo now: LifeMiles gets 15% extra until Dec 16 (not counted here). ANA takes ~2 days." },
+    "marriott": { "name": "Marriott Bonvoy", "short": "Marriott",
+                  "note": "Marriott is 3:1, plus 5,000 bonus miles per 60,000 moved in one go (60k → 25k). Takes 1–5 days. Try 60,000 or 120,000." }
   },
-  "programs": [
-    {
-      "name": "Alaska Atmos Rewards",
-      "fly": "Cathay Pacific via Hong Kong",
-      "points_rt": 100000,
-      "taxes_rt": 150,
-      "from": ["alaska"],
-      "book": "https://www.alaskaair.com/"
+  "programs": {
+    "aeroplan":  { "name": "Air Canada Aeroplan", "short": "Aeroplan", "book": "https://www.aircanada.com/aeroplan/redeem/" },
+    "lifemiles": { "name": "Avianca LifeMiles", "short": "LifeMiles", "book": "https://www.lifemiles.com/" },
+    "aa":        { "name": "American AAdvantage", "short": "AA miles", "book": "https://www.aa.com/booking/find-flights?redeemMiles=true" },
+    "qatar":     { "name": "Qatar Privilege Club", "short": "Qatar Avios", "book": "https://www.qatarairways.com/en-us/Privilege-Club/redeem-avios.html" },
+    "ana":       { "name": "ANA Mileage Club", "short": "ANA miles", "book": "https://www.ana.co.jp/en/us/amc/" },
+    "singapore": { "name": "Singapore KrisFlyer", "short": "KrisFlyer", "book": "https://www.singaporeair.com/en_UK/us/ppsclub-krisflyer/use-miles/" },
+    "united":    { "name": "United MileagePlus", "short": "United miles", "book": "https://www.united.com/en/us/book-flight/award-travel" },
+    "cathay":    { "name": "Cathay Asia Miles", "short": "Asia Miles", "book": "https://www.cathaypacific.com/cx/en_US/membership/redeem-flights.html" },
+    "alaska":    { "name": "Alaska Atmos Rewards", "short": "Atmos pts", "book": "https://www.alaskaair.com/" }
+  },
+  "transfers": {
+    "chase": {
+      "aeroplan":  { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "united":    { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "singapore": { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "cathay":    { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "qatar":     { "from": 1, "to": 1, "min": 1000, "step": 1000, "label": "1:1 via British Airways" }
     },
-    {
-      "name": "Alaska Atmos Rewards",
-      "fly": "Japan Airlines via Tokyo",
-      "points_rt": 130000,
-      "taxes_rt": 150,
-      "from": ["alaska"],
-      "book": "https://www.alaskaair.com/"
+    "amex": {
+      "aeroplan":  { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "ana":       { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "lifemiles": { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "qatar":     { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "singapore": { "from": 1, "to": 1, "min": 1000, "step": 1000 },
+      "cathay":    { "from": 5, "to": 4, "min": 1000, "step": 1000, "label": "5:4" }
     },
-    {
-      "name": "American AAdvantage",
-      "fly": "JAL or Cathay Pacific",
-      "points_rt": 140000,
-      "taxes_rt": 150,
-      "from": ["aa"],
-      "book": "https://www.aa.com/booking/find-flights?redeemMiles=true"
-    },
-    {
-      "name": "Avianca LifeMiles",
-      "fly": "EVA, ANA or Thai",
-      "points_rt": 156000,
-      "taxes_rt": 250,
-      "from": ["amex", "capone", "citi", "bilt"],
-      "book": "https://www.lifemiles.com/"
-    },
-    {
-      "name": "Air Canada Aeroplan",
-      "fly": "EVA, ANA or Thai",
-      "points_rt": 205000,
-      "taxes_rt": 250,
-      "from": ["amex", "chase", "capone", "bilt"],
-      "book": "https://www.aircanada.com/aeroplan/redeem/"
-    },
-    {
-      "name": "Emirates Skywards",
-      "fly": "Emirates via Dubai",
-      "points_rt": 210000,
-      "taxes_rt": 900,
-      "from": null,
-      "from_note": "Several bank cards transfer, ratios vary",
-      "book": "https://www.emirates.com/"
+    "marriott": {
+      "aeroplan":  { "from": 3, "to": 1, "min": 3000, "step": 3, "bonus": { "per": 60000, "miles": 5000 }, "label": "3:1 + bonus" },
+      "ana":       { "from": 3, "to": 1, "min": 3000, "step": 3, "bonus": { "per": 60000, "miles": 5000 }, "label": "3:1 + bonus" },
+      "qatar":     { "from": 3, "to": 1, "min": 3000, "step": 3, "bonus": { "per": 60000, "miles": 5000 }, "label": "3:1 + bonus" },
+      "singapore": { "from": 3, "to": 1, "min": 3000, "step": 3, "bonus": { "per": 60000, "miles": 5000 }, "label": "3:1 + bonus" },
+      "cathay":    { "from": 3, "to": 1, "min": 3000, "step": 3, "bonus": { "per": 60000, "miles": 5000 }, "label": "3:1 + bonus" },
+      "alaska":    { "from": 3, "to": 1, "min": 3000, "step": 3, "bonus": { "per": 60000, "miles": 5000 }, "label": "3:1 + bonus" },
+      "united":    { "from": 3, "to": 1, "min": 3000, "step": 3, "bonus": { "per": 60000, "miles": 10000 }, "label": "3:1 + bigger bonus" },
+      "aa":        { "from": 3, "to": 1, "min": 3000, "step": 3, "label": "3:1, no bonus" },
+      "lifemiles": { "from": 3, "to": 1, "min": 3000, "step": 3, "label": "3:1, no bonus" }
     }
-  ],
-  "seat_search": "https://seats.aero/"
+  },
+  "awards": [
+    { "program": "aa", "fly": "Japan Airlines or Cathay Pacific", "ow": 70000, "rt": 140000, "taxes_rt": 250,
+      "note": "Cheapest in miles, but only Marriott reaches it (3:1, no bonus)." },
+    { "program": "aeroplan", "fly": "Air Canada via Toronto/Vancouver", "ow": 85000, "rt": 170000, "taxes_rt": 350, "dynamic": true,
+      "note": "\"From\" price on Air Canada's own flights; often higher." },
+    { "program": "lifemiles", "fly": "ANA, EVA, United, Thai", "ow": 95000, "rt": 190000, "taxes_rt": 300,
+      "note": "LifeMiles doesn't publish a chart; about 90–100k each way." },
+    { "program": "qatar", "fly": "Qatar Qsuites, Miami–Doha–Bangkok", "ow": 95000, "rt": 190000, "taxes_rt": 750,
+      "note": "Nonstop from Miami to Doha. Higher fees." },
+    { "program": "aeroplan", "fly": "ANA, EVA, Thai, United", "ow": 102500, "rt": 205000, "taxes_rt": 400 },
+    { "program": "united", "fly": "United, ANA, EVA, Thai", "ow": 100000, "rt": 200000, "taxes_rt": 150, "dynamic": true,
+      "note": "No chart; saver space usually 88–110k each way." },
+    { "program": "ana", "fly": "Thai, EVA, United (Star Alliance)", "ow": 68000, "rt": 136000, "taxes_rt": 400,
+      "note": "Price not fully confirmed. Check ANA's site before moving points." },
+    { "program": "cathay", "fly": "Cathay via New York–Hong Kong", "ow": 119000, "rt": 238000, "taxes_rt": 500,
+      "note": "Needs a flight up to New York or Boston first." },
+    { "program": "singapore", "fly": "Singapore Airlines via Singapore", "ow": 122500, "rt": 245000, "taxes_rt": 300,
+      "note": "Needs a flight to New York/Houston first." },
+    { "program": "alaska", "fly": "Cathay or Japan Airlines", "ow": 130000, "rt": 260000, "taxes_rt": 400,
+      "note": "Florida–Bangkok is over 10,000 miles, the top price band." }
+  ]
 }
