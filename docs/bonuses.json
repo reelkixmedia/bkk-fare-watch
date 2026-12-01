@@ -1,17 +1,7 @@
 {
- "checked": "2026-12-01T06:00",
+ "checked": "2026-12-01T12:00",
  "source": "https://frequentmiler.com/current-point-transfer-bonuses/",
  "active": [
-  {
-   "card": "amex",
-   "to": "Virgin Atlantic Flying Club",
-   "program": null,
-   "pct": 30,
-   "up_to": false,
-   "details": "30% transfer bonus from Amex Membership Rewards to Virgin Atlantic Flying Club",
-   "start": "2026-11-02",
-   "end": "2026-11-30"
-  },
   {
    "card": "chase",
    "to": "British Airways Avios",
