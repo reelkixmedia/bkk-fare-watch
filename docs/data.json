@@ -269,6 +269,16 @@
    },
    "searched": 41,
    "errors": 1
+  },
+  {
+   "time": "2026-12-01T02:05",
+   "cheapest": 4972,
+   "by_origin": {
+    "TPA": 5657,
+    "MCO": 4972
+   },
+   "searched": 40,
+   "errors": 2
   }
  ],
  "best_ever": {
@@ -286,7 +296,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-01T00:05",
+  "time": "2026-12-01T02:05",
   "fares": [
    {
     "origin": "MCO",
@@ -331,7 +341,7 @@
     "origin": "MCO",
     "depart": "2027-03-28",
     "return": "2027-04-11",
-    "price": 5848,
+    "price": 5903,
     "airlines": [
      "Qatar Airways",
      "WestJet"
@@ -367,19 +377,6 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMzBqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTE0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "MCO",
-    "depart": "2027-03-10",
-    "return": "2027-03-24",
-    "price": 6179,
-    "airlines": [
-     "Austrian",
-     "Discover Airlines"
-    ],
-    "stops": 2,
-    "flight_minutes": 1235,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTBqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTI0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "TPA",
     "depart": "2027-04-06",
     "return": "2027-04-20",
@@ -407,6 +404,19 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTJqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTI2agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
+    "origin": "MCO",
+    "depart": "2027-03-22",
+    "return": "2027-04-05",
+    "price": 6214,
+    "airlines": [
+     "Austrian",
+     "Discover Airlines"
+    ],
+    "stops": 2,
+    "flight_minutes": 1240,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjJqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTA1agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
     "origin": "TPA",
     "depart": "2027-03-01",
     "return": "2027-03-15",
@@ -421,23 +431,10 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDFqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTE1agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "MCO",
-    "depart": "2027-03-22",
-    "return": "2027-04-05",
-    "price": 6215,
-    "airlines": [
-     "Austrian",
-     "Discover Airlines"
-    ],
-    "stops": 2,
-    "flight_minutes": 1240,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjJqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTA1agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "TPA",
     "depart": "2027-03-31",
     "return": "2027-04-14",
-    "price": 6233,
+    "price": 6232,
     "airlines": [
      "Discover Airlines",
      "Lufthansa",
@@ -451,7 +448,7 @@
     "origin": "MCO",
     "depart": "2027-04-12",
     "return": "2027-04-26",
-    "price": 6233,
+    "price": 6232,
     "airlines": [
      "Discover Airlines",
      "Lufthansa",
@@ -544,7 +541,7 @@
     "origin": "MCO",
     "depart": "2027-03-04",
     "return": "2027-03-18",
-    "price": 6735,
+    "price": 6732,
     "airlines": [
      "Air Canada",
      "Emirates"
@@ -557,7 +554,7 @@
     "origin": "MCO",
     "depart": "2027-04-15",
     "return": "2027-04-29",
-    "price": 6735,
+    "price": 6732,
     "airlines": [
      "Air Canada",
      "Emirates"
@@ -570,7 +567,7 @@
     "origin": "MCO",
     "depart": "2027-03-13",
     "return": "2027-03-27",
-    "price": 6770,
+    "price": 6767,
     "airlines": [
      "Air Canada",
      "Emirates"
@@ -580,23 +577,10 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTNqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTI3agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "MCO",
-    "depart": "2027-03-19",
-    "return": "2027-04-02",
-    "price": 6770,
-    "airlines": [
-     "Air Canada",
-     "Emirates"
-    ],
-    "stops": 2,
-    "flight_minutes": 1301,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "TPA",
     "depart": "2027-03-25",
     "return": "2027-04-08",
-    "price": 6805,
+    "price": 6803,
     "airlines": [
      "Air Canada",
      "Emirates"
@@ -636,7 +620,7 @@
     "origin": "TPA",
     "depart": "2027-04-15",
     "return": "2027-04-29",
-    "price": 7008,
+    "price": 7007,
     "airlines": [
      "Discover Airlines",
      "Lufthansa",
@@ -715,7 +699,7 @@
     "origin": "MCO",
     "depart": "2027-03-07",
     "return": "2027-03-21",
-    "price": 7470,
+    "price": 7471,
     "airlines": [
      "JetBlue",
      "LOT"
@@ -791,9 +775,21 @@
    },
    {
     "origin": "MCO",
+    "depart": "2027-03-19",
+    "return": "2027-04-02",
+    "price": 7719,
+    "airlines": [
+     "Emirates"
+    ],
+    "stops": 1,
+    "flight_minutes": 1210,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "MCO",
     "depart": "2027-04-03",
     "return": "2027-04-17",
-    "price": 7737,
+    "price": 7738,
     "airlines": [
      "Air Canada"
     ],
