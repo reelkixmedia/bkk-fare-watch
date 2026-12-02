@@ -469,6 +469,16 @@
    },
    "searched": 41,
    "errors": 1
+  },
+  {
+   "time": "2026-12-02T18:05",
+   "cheapest": 4972,
+   "by_origin": {
+    "TPA": 5088,
+    "MCO": 4972
+   },
+   "searched": 42,
+   "errors": 0
   }
  ],
  "best_ever": {
@@ -486,20 +496,33 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-02T16:05",
+  "time": "2026-12-02T18:05",
   "fares": [
    {
     "origin": "MCO",
     "depart": "2027-04-27",
     "return": "2027-05-11",
-    "price": 4375,
+    "price": 4972,
     "airlines": [
      "Alaska",
      "Philippine Airlines"
     ],
     "stops": 2,
-    "flight_minutes": 1396,
+    "flight_minutes": 1416,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjdqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTExagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "TPA",
+    "depart": "2027-04-21",
+    "return": "2027-05-05",
+    "price": 5088,
+    "airlines": [
+     "Alaska",
+     "Philippine Airlines"
+    ],
+    "stops": 2,
+    "flight_minutes": 1386,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjFqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA1LTA1agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
@@ -515,17 +538,17 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjdqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA1LTExagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "TPA",
-    "depart": "2027-03-31",
-    "return": "2027-04-14",
-    "price": 5468,
+    "origin": "MCO",
+    "depart": "2027-04-06",
+    "return": "2027-04-20",
+    "price": 5394,
     "airlines": [
      "Alaska",
      "Philippine Airlines"
     ],
     "stops": 2,
-    "flight_minutes": 1408,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMzFqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTE0agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+    "flight_minutes": 1427,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDZqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTIwagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -583,13 +606,13 @@
     "origin": "MCO",
     "depart": "2027-03-28",
     "return": "2027-04-11",
-    "price": 6122,
+    "price": 6073,
     "airlines": [
-     "Qatar Airways",
-     "WestJet"
+     "Alaska",
+     "Philippine Airlines"
     ],
     "stops": 2,
-    "flight_minutes": 1320,
+    "flight_minutes": 1423,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjhqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTExagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
@@ -686,6 +709,20 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDFqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTE1agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
+    "origin": "TPA",
+    "depart": "2027-03-31",
+    "return": "2027-04-14",
+    "price": 6232,
+    "airlines": [
+     "Discover Airlines",
+     "Lufthansa",
+     "SWISS"
+    ],
+    "stops": 2,
+    "flight_minutes": 1265,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMzFqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTE0agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
     "origin": "MCO",
     "depart": "2027-03-22",
     "return": "2027-04-05",
@@ -751,6 +788,20 @@
     "stops": 2,
     "flight_minutes": 1250,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMThqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA1LTAyagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "TPA",
+    "depart": "2027-03-07",
+    "return": "2027-03-21",
+    "price": 6677,
+    "airlines": [
+     "Air Dolomiti",
+     "Discover Airlines",
+     "SWISS"
+    ],
+    "stops": 2,
+    "flight_minutes": 1250,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDdqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTIxagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
@@ -844,19 +895,6 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjRqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA1LTA4agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "TPA",
-    "depart": "2027-04-21",
-    "return": "2027-05-05",
-    "price": 6970,
-    "airlines": [
-     "JetBlue",
-     "LOT"
-    ],
-    "stops": 2,
-    "flight_minutes": 1305,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjFqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA1LTA1agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "MCO",
     "depart": "2027-03-16",
     "return": "2027-03-30",
@@ -907,18 +945,6 @@
     "stops": 2,
     "flight_minutes": 1371,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTVqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTI5agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
-    "depart": "2027-04-06",
-    "return": "2027-04-20",
-    "price": 7158,
-    "airlines": [
-     "United"
-    ],
-    "stops": 2,
-    "flight_minutes": 1453,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDZqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTIwagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -984,19 +1010,6 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTE3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "MCO",
-    "depart": "2027-04-15",
-    "return": "2027-04-29",
-    "price": 7702,
-    "airlines": [
-     "Etihad",
-     "JetBlue"
-    ],
-    "stops": 2,
-    "flight_minutes": 1318,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTI5agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "TPA",
     "depart": "2027-03-13",
     "return": "2027-03-27",
@@ -1008,6 +1021,19 @@
     "stops": 2,
     "flight_minutes": 1409,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTI3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "MCO",
+    "depart": "2027-04-15",
+    "return": "2027-04-29",
+    "price": 8889,
+    "airlines": [
+     "Etihad",
+     "JetBlue"
+    ],
+    "stops": 2,
+    "flight_minutes": 1318,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTI5agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
