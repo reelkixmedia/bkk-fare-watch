@@ -369,6 +369,16 @@
    },
    "searched": 42,
    "errors": 0
+  },
+  {
+   "time": "2026-12-01T22:05",
+   "cheapest": 4809,
+   "by_origin": {
+    "TPA": 5230,
+    "MCO": 4809
+   },
+   "searched": 42,
+   "errors": 0
   }
  ],
  "best_ever": {
@@ -386,7 +396,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-01T20:05",
+  "time": "2026-12-01T22:05",
   "fares": [
    {
     "origin": "MCO",
