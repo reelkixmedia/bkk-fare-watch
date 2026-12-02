@@ -439,6 +439,16 @@
    },
    "searched": 42,
    "errors": 0
+  },
+  {
+   "time": "2026-12-02T12:05",
+   "cheapest": 4972,
+   "by_origin": {
+    "TPA": 5230,
+    "MCO": 4972
+   },
+   "searched": 40,
+   "errors": 2
   }
  ],
  "best_ever": {
@@ -456,7 +466,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-02T10:05",
+  "time": "2026-12-02T12:05",
   "fares": [
    {
     "origin": "MCO",
@@ -590,19 +600,6 @@
    },
    {
     "origin": "TPA",
-    "depart": "2027-03-10",
-    "return": "2027-03-24",
-    "price": 6173,
-    "airlines": [
-     "Lufthansa",
-     "United"
-    ],
-    "stops": 2,
-    "flight_minutes": 1244,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTBqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTI0agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "TPA",
     "depart": "2027-03-16",
     "return": "2027-03-30",
     "price": 6173,
@@ -626,19 +623,6 @@
     "stops": 2,
     "flight_minutes": 1235,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTBqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTI0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "TPA",
-    "depart": "2027-04-06",
-    "return": "2027-04-20",
-    "price": 6192,
-    "airlines": [
-     "Edelweiss Air",
-     "Lufthansa"
-    ],
-    "stops": 2,
-    "flight_minutes": 1215,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDZqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTIwagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
@@ -695,6 +679,19 @@
     "stops": 2,
     "flight_minutes": 1270,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTJqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTI2agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "TPA",
+    "depart": "2027-03-10",
+    "return": "2027-03-24",
+    "price": 6564,
+    "airlines": [
+     "ITA",
+     "United"
+    ],
+    "stops": 2,
+    "flight_minutes": 1304,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTBqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTI0agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
@@ -787,19 +784,6 @@
     "stops": 2,
     "flight_minutes": 1301,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDRqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTE4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
-    "depart": "2027-04-15",
-    "return": "2027-04-29",
-    "price": 6723,
-    "airlines": [
-     "Air Canada",
-     "Emirates"
-    ],
-    "stops": 2,
-    "flight_minutes": 1308,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTI5agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -956,19 +940,6 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMzFqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTE0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "MCO",
-    "depart": "2027-04-18",
-    "return": "2027-05-02",
-    "price": 7390,
-    "airlines": [
-     "Delta",
-     "Korean Air"
-    ],
-    "stops": 2,
-    "flight_minutes": 1370,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMThqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTAyagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "TPA",
     "depart": "2027-04-03",
     "return": "2027-04-17",
@@ -980,6 +951,18 @@
     "stops": 2,
     "flight_minutes": 1380,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTE3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "MCO",
+    "depart": "2027-04-15",
+    "return": "2027-04-29",
+    "price": 7514,
+    "airlines": [
+     "United"
+    ],
+    "stops": 2,
+    "flight_minutes": 1453,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTI5agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",

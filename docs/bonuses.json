@@ -1,37 +1,7 @@
 {
- "checked": "2026-12-02T06:00",
+ "checked": "2026-12-02T12:00",
  "source": "https://frequentmiler.com/current-point-transfer-bonuses/",
  "active": [
-  {
-   "card": "chase",
-   "to": "British Airways Avios",
-   "program": "qatar",
-   "pct": 30,
-   "up_to": false,
-   "details": "30% transfer bonus from Chase Ultimate Rewards to British Airways Avios",
-   "start": "2026-11-01",
-   "end": "2026-12-01"
-  },
-  {
-   "card": "chase",
-   "to": "Iberia Avios",
-   "program": null,
-   "pct": 30,
-   "up_to": false,
-   "details": "30% transfer bonus from Chase Ultimate Rewards to Iberia Avios",
-   "start": "2026-11-01",
-   "end": "2026-12-01"
-  },
-  {
-   "card": "chase",
-   "to": "Aer Lingus Avios",
-   "program": null,
-   "pct": 30,
-   "up_to": false,
-   "details": "30% transfer bonus from Chase Ultimate Rewards to Aer Lingus Avios",
-   "start": "2026-11-01",
-   "end": "2026-12-01"
-  },
   {
    "card": "chase",
    "to": "IHG",
