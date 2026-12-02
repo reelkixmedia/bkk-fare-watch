@@ -449,6 +449,16 @@
    },
    "searched": 40,
    "errors": 2
+  },
+  {
+   "time": "2026-12-02T14:05",
+   "cheapest": 4972,
+   "by_origin": {
+    "TPA": 5230,
+    "MCO": 4972
+   },
+   "searched": 42,
+   "errors": 0
   }
  ],
  "best_ever": {
@@ -466,7 +476,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-02T12:05",
+  "time": "2026-12-02T14:05",
   "fares": [
    {
     "origin": "MCO",
@@ -623,6 +633,19 @@
     "stops": 2,
     "flight_minutes": 1235,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTBqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTI0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "TPA",
+    "depart": "2027-04-06",
+    "return": "2027-04-20",
+    "price": 6192,
+    "airlines": [
+     "Edelweiss Air",
+     "Lufthansa"
+    ],
+    "stops": 2,
+    "flight_minutes": 1215,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDZqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTIwagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
@@ -938,6 +961,19 @@
     "stops": 2,
     "flight_minutes": 1440,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMzFqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTE0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "MCO",
+    "depart": "2027-04-18",
+    "return": "2027-05-02",
+    "price": 7390,
+    "airlines": [
+     "Delta",
+     "Korean Air"
+    ],
+    "stops": 2,
+    "flight_minutes": 1370,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMThqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTAyagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
