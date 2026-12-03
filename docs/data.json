@@ -489,6 +489,16 @@
    },
    "searched": 42,
    "errors": 0
+  },
+  {
+   "time": "2026-12-02T22:05",
+   "cheapest": 4972,
+   "by_origin": {
+    "TPA": 5230,
+    "MCO": 4972
+   },
+   "searched": 42,
+   "errors": 0
   }
  ],
  "best_ever": {
@@ -506,7 +516,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-02T20:05",
+  "time": "2026-12-02T22:05",
   "fares": [
    {
     "origin": "MCO",
@@ -852,19 +862,6 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjRqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTA4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "MCO",
-    "depart": "2027-03-13",
-    "return": "2027-03-27",
-    "price": 6759,
-    "airlines": [
-     "Air Canada",
-     "Emirates"
-    ],
-    "stops": 2,
-    "flight_minutes": 1293,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTNqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTI3agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "TPA",
     "depart": "2027-03-25",
     "return": "2027-04-08",
@@ -918,6 +915,19 @@
    },
    {
     "origin": "TPA",
+    "depart": "2027-03-13",
+    "return": "2027-03-27",
+    "price": 7091,
+    "airlines": [
+     "Air Canada",
+     "Emirates"
+    ],
+    "stops": 2,
+    "flight_minutes": 1295,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTI3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "TPA",
     "depart": "2027-03-19",
     "return": "2027-04-02",
     "price": 7091,
@@ -957,18 +967,6 @@
    },
    {
     "origin": "MCO",
-    "depart": "2027-03-25",
-    "return": "2027-04-08",
-    "price": 7168,
-    "airlines": [
-     "United"
-    ],
-    "stops": 2,
-    "flight_minutes": 1511,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTA4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
     "depart": "2027-04-09",
     "return": "2027-04-23",
     "price": 7171,
@@ -991,6 +989,19 @@
     "stops": 2,
     "flight_minutes": 1440,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMzFqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTE0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "MCO",
+    "depart": "2027-03-25",
+    "return": "2027-04-08",
+    "price": 7351,
+    "airlines": [
+     "Alaska",
+     "China Airlines"
+    ],
+    "stops": 2,
+    "flight_minutes": 1413,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTA4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -1019,17 +1030,17 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTE3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "TPA",
+    "origin": "MCO",
     "depart": "2027-03-13",
     "return": "2027-03-27",
-    "price": 8189,
+    "price": 7653,
     "airlines": [
-     "Alaska",
-     "China Airlines"
+     "American",
+     "Philippine Airlines"
     ],
     "stops": 2,
-    "flight_minutes": 1409,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTI3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+    "flight_minutes": 1497,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTNqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTI3agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
