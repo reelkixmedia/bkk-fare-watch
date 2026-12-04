@@ -609,6 +609,16 @@
    },
    "searched": 42,
    "errors": 0
+  },
+  {
+   "time": "2026-12-03T22:05",
+   "cheapest": 4375,
+   "by_origin": {
+    "TPA": 5230,
+    "MCO": 4375
+   },
+   "searched": 41,
+   "errors": 1
   }
  ],
  "best_ever": {
@@ -626,7 +636,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-03T20:05",
+  "time": "2026-12-03T22:05",
   "fares": [
    {
     "origin": "MCO",
@@ -731,19 +741,6 @@
     "stops": 2,
     "flight_minutes": 1427,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDNqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTE3agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
-    "depart": "2027-03-28",
-    "return": "2027-04-11",
-    "price": 6073,
-    "airlines": [
-     "Alaska",
-     "Philippine Airlines"
-    ],
-    "stops": 2,
-    "flight_minutes": 1423,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjhqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTExagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
@@ -911,8 +908,8 @@
     "return": "2027-03-21",
     "price": 6677,
     "airlines": [
-     "Air Dolomiti",
      "Discover Airlines",
+     "Lufthansa",
      "SWISS"
     ],
     "stops": 2,
@@ -972,6 +969,32 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjRqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTA4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
+    "origin": "MCO",
+    "depart": "2027-03-19",
+    "return": "2027-04-02",
+    "price": 6760,
+    "airlines": [
+     "Air Canada",
+     "Emirates"
+    ],
+    "stops": 2,
+    "flight_minutes": 1303,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "TPA",
+    "depart": "2027-03-04",
+    "return": "2027-03-18",
+    "price": 6796,
+    "airlines": [
+     "Air Canada",
+     "Emirates"
+    ],
+    "stops": 2,
+    "flight_minutes": 1295,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDRqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTE4agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
     "origin": "TPA",
     "depart": "2027-03-13",
     "return": "2027-03-27",
@@ -1012,9 +1035,22 @@
    },
    {
     "origin": "TPA",
+    "depart": "2027-03-19",
+    "return": "2027-04-02",
+    "price": 6842,
+    "airlines": [
+     "Etihad",
+     "WestJet"
+    ],
+    "stops": 2,
+    "flight_minutes": 1350,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+   },
+   {
+    "origin": "TPA",
     "depart": "2027-04-03",
     "return": "2027-04-17",
-    "price": 6833,
+    "price": 6934,
     "airlines": [
      "Porter Airlines",
      "Qatar Airways"
@@ -1038,16 +1074,16 @@
    },
    {
     "origin": "MCO",
-    "depart": "2027-03-01",
-    "return": "2027-03-15",
-    "price": 6989,
+    "depart": "2027-03-25",
+    "return": "2027-04-08",
+    "price": 6971,
     "airlines": [
      "Austrian",
      "Discover Airlines"
     ],
     "stops": 2,
-    "flight_minutes": 1240,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDFqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTE1agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+    "flight_minutes": 1235,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTA4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -1077,19 +1113,6 @@
    },
    {
     "origin": "TPA",
-    "depart": "2027-03-19",
-    "return": "2027-04-02",
-    "price": 7093,
-    "airlines": [
-     "Air Canada",
-     "Emirates"
-    ],
-    "stops": 2,
-    "flight_minutes": 1308,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "TPA",
     "depart": "2027-04-15",
     "return": "2027-04-29",
     "price": 7140,
@@ -1112,19 +1135,6 @@
     "stops": 2,
     "flight_minutes": 1458,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMzFqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTE0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
-    "depart": "2027-03-25",
-    "return": "2027-04-08",
-    "price": 7351,
-    "airlines": [
-     "Alaska",
-     "China Airlines"
-    ],
-    "stops": 2,
-    "flight_minutes": 1413,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjVqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTA4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -1152,30 +1162,17 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMzBqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTE0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "TPA",
-    "depart": "2027-03-04",
-    "return": "2027-03-18",
-    "price": 8175,
-    "airlines": [
-     "Air France",
-     "Delta"
-    ],
-    "stops": 2,
-    "flight_minutes": 1285,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDRqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTE4agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "MCO",
-    "depart": "2027-03-19",
-    "return": "2027-04-02",
-    "price": 9781,
+    "depart": "2027-03-28",
+    "return": "2027-04-11",
+    "price": 7890,
     "airlines": [
-     "JetBlue",
-     "Turkish Airlines"
+     "Delta",
+     "Korean Air"
     ],
     "stops": 2,
-    "flight_minutes": 1288,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+    "flight_minutes": 1380,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjhqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTExagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    }
   ]
  },
