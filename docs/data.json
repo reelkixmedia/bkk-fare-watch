@@ -639,6 +639,16 @@
    },
    "searched": 42,
    "errors": 0
+  },
+  {
+   "time": "2026-12-04T04:05",
+   "cheapest": 4808,
+   "by_origin": {
+    "TPA": 5229,
+    "MCO": 4808
+   },
+   "searched": 41,
+   "errors": 1
   }
  ],
  "best_ever": {
@@ -656,7 +666,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-04T02:05",
+  "time": "2026-12-04T04:05",
   "fares": [
    {
     "origin": "MCO",
@@ -947,19 +957,6 @@
     "stops": 2,
     "flight_minutes": 1301,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTZqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTMwagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
-    "depart": "2027-04-24",
-    "return": "2027-05-08",
-    "price": 6730,
-    "airlines": [
-     "Air Canada",
-     "Emirates"
-    ],
-    "stops": 2,
-    "flight_minutes": 1308,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjRqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTA4agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
