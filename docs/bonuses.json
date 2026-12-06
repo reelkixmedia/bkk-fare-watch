@@ -1,27 +1,7 @@
 {
- "checked": "2026-12-06T12:00",
+ "checked": "2026-12-06T18:00",
  "source": "https://frequentmiler.com/current-point-transfer-bonuses/",
  "active": [
-  {
-   "card": "chase",
-   "to": "IHG",
-   "program": null,
-   "pct": 80,
-   "up_to": false,
-   "details": "80% transfer bonus from Chase Ultimate Rewards to IHG",
-   "start": "2026-11-01",
-   "end": "2026-12-03"
-  },
-  {
-   "card": "chase",
-   "to": "Wyndham",
-   "program": null,
-   "pct": 30,
-   "up_to": false,
-   "details": "30% transfer bonus from Chase Ultimate Rewards to Wyndham",
-   "start": "2026-11-01",
-   "end": "2026-12-03"
-  },
   {
    "card": "amex",
    "to": "Marriott Bonvoy",
