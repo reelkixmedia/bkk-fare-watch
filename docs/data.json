@@ -1149,6 +1149,16 @@
    },
    "searched": 41,
    "errors": 1
+  },
+  {
+   "time": "2026-12-08T10:05",
+   "cheapest": 4809,
+   "by_origin": {
+    "TPA": 5657,
+    "MCO": 4809
+   },
+   "searched": 38,
+   "errors": 4
   }
  ],
  "best_ever": {
@@ -1166,7 +1176,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-08T08:05",
+  "time": "2026-12-08T10:05",
   "fares": [
    {
     "origin": "MCO",
@@ -1379,20 +1389,6 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTJqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTI2agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
-    "origin": "TPA",
-    "depart": "2027-03-19",
-    "return": "2027-04-02",
-    "price": 6431,
-    "airlines": [
-     "Condor",
-     "Etihad",
-     "WestJet"
-    ],
-    "stops": 2,
-    "flight_minutes": 1340,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
     "origin": "MCO",
     "depart": "2027-04-09",
     "return": "2027-04-23",
@@ -1404,19 +1400,6 @@
     "stops": 2,
     "flight_minutes": 1318,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDlqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTIzagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
-    "depart": "2027-03-07",
-    "return": "2027-03-21",
-    "price": 6597,
-    "airlines": [
-     "JetBlue",
-     "LOT"
-    ],
-    "stops": 2,
-    "flight_minutes": 1282,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDdqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTIxagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
@@ -1613,19 +1596,6 @@
     "stops": 2,
     "flight_minutes": 1371,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTVqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTI5agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "TPA",
-    "depart": "2027-04-03",
-    "return": "2027-04-17",
-    "price": 7335,
-    "airlines": [
-     "Alaska",
-     "EVA Air"
-    ],
-    "stops": 2,
-    "flight_minutes": 1380,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTE3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
