@@ -1189,6 +1189,16 @@
    },
    "searched": 40,
    "errors": 2
+  },
+  {
+   "time": "2026-12-08T18:05",
+   "cheapest": 4809,
+   "by_origin": {
+    "TPA": 6156,
+    "MCO": 4809
+   },
+   "searched": 38,
+   "errors": 4
   }
  ],
  "best_ever": {
@@ -1206,7 +1216,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-08T16:05",
+  "time": "2026-12-08T18:05",
   "fares": [
    {
     "origin": "MCO",
@@ -1246,19 +1256,6 @@
     "stops": 2,
     "flight_minutes": 1427,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDZqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTIwagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "TPA",
-    "depart": "2027-04-06",
-    "return": "2027-04-20",
-    "price": 5657,
-    "airlines": [
-     "Alaska",
-     "Philippine Airlines"
-    ],
-    "stops": 2,
-    "flight_minutes": 1415,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDZqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTIwagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -1403,20 +1400,6 @@
     "stops": 2,
     "flight_minutes": 1240,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTJqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTI2agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "TPA",
-    "depart": "2027-03-19",
-    "return": "2027-04-02",
-    "price": 6431,
-    "airlines": [
-     "Condor",
-     "Etihad",
-     "WestJet"
-    ],
-    "stops": 2,
-    "flight_minutes": 1340,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTlqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA0LTAyagUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -1590,16 +1573,16 @@
    },
    {
     "origin": "TPA",
-    "depart": "2027-04-21",
-    "return": "2027-05-05",
-    "price": 7021,
+    "depart": "2027-03-13",
+    "return": "2027-03-27",
+    "price": 7104,
     "airlines": [
-     "Etihad",
-     "JetBlue"
+     "Air Canada",
+     "Emirates"
     ],
     "stops": 2,
-    "flight_minutes": 1316,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjFqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTA1LTA1agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
+    "flight_minutes": 1308,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTNqBRIDVFBBcgUSA0JLSxoaEgoyMDI3LTAzLTI3agUSA0JLS3IFEgNUUEFCAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "TPA",
