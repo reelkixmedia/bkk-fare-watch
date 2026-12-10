@@ -1389,6 +1389,16 @@
    },
    "searched": 40,
    "errors": 2
+  },
+  {
+   "time": "2026-12-10T10:05",
+   "cheapest": 4285,
+   "by_origin": {
+    "TPA": 5226,
+    "MCO": 4285
+   },
+   "searched": 39,
+   "errors": 3
   }
  ],
  "best_ever": {
@@ -1406,7 +1416,7 @@
   "found": "2026-11-28T16:57"
  },
  "latest": {
-  "time": "2026-12-10T08:05",
+  "time": "2026-12-10T10:05",
   "fares": [
    {
     "origin": "MCO",
@@ -1449,16 +1459,16 @@
    },
    {
     "origin": "MCO",
-    "depart": "2027-03-10",
-    "return": "2027-03-24",
+    "depart": "2027-03-22",
+    "return": "2027-04-05",
     "price": 4837,
     "airlines": [
      "Alaska",
      "Philippine Airlines"
     ],
     "stops": 2,
-    "flight_minutes": 1482,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTBqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTAzLTI0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
+    "flight_minutes": 1471,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjJqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA0LTA1agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
@@ -1472,19 +1482,6 @@
     "stops": 2,
     "flight_minutes": 1396,
     "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjdqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTExagUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
-   },
-   {
-    "origin": "MCO",
-    "depart": "2027-04-30",
-    "return": "2027-05-14",
-    "price": 5077,
-    "airlines": [
-     "Alaska",
-     "Philippine Airlines"
-    ],
-    "stops": 2,
-    "flight_minutes": 1399,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMzBqBRIDTUNPcgUSA0JLSxoaEgoyMDI3LTA1LTE0agUSA0JLS3IFEgNNQ09CAQFIA5gBAQ==&hl=en-US&curr=USD"
    },
    {
     "origin": "MCO",
