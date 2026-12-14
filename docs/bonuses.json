@@ -1,17 +1,7 @@
 {
- "checked": "2026-12-14T06:00",
+ "checked": "2026-12-14T12:00",
  "source": "https://frequentmiler.com/current-point-transfer-bonuses/",
  "active": [
-  {
-   "card": "amex",
-   "to": "Marriott Bonvoy",
-   "program": null,
-   "pct": 35,
-   "up_to": false,
-   "details": "35% transfer bonus from Amex Membership Rewards to Marriott Bonvoy",
-   "start": "2026-10-20",
-   "end": "2026-12-10"
-  },
   {
    "card": "amex",
    "to": "Avianca LifeMiles",
@@ -31,10 +21,21 @@
    "details": "40% transfer bonus from Chase Ultimate Rewards to Virgin Atlantic Flying Club",
    "start": "2026-11-17",
    "end": "2026-12-30"
+  },
+  {
+   "card": "amex",
+   "to": "Hilton",
+   "program": null,
+   "pct": 30,
+   "up_to": false,
+   "details": "30% transfer bonus from Amex Membership Rewards to Hilton",
+   "start": "2026-12-14",
+   "end": "2026-12-31"
   }
  ],
  "seen": [
   "amex|Avianca LifeMiles|2026-11-16",
+  "amex|Hilton|2026-12-14",
   "amex|Marriott Bonvoy|2026-10-20",
   "amex|Virgin Atlantic Flying Club|2026-11-02",
   "chase|Aer Lingus Avios|2026-11-01",
