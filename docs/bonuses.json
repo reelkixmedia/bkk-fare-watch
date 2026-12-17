@@ -1,17 +1,7 @@
 {
- "checked": "2026-12-17T06:00",
+ "checked": "2026-12-17T12:00",
  "source": "https://frequentmiler.com/current-point-transfer-bonuses/",
  "active": [
-  {
-   "card": "amex",
-   "to": "Avianca LifeMiles",
-   "program": "lifemiles",
-   "pct": 10,
-   "up_to": false,
-   "details": "10% transfer bonus from Amex Membership Rewards to Avianca LifeMiles",
-   "start": "2026-11-16",
-   "end": "2026-12-16"
-  },
   {
    "card": "chase",
    "to": "Virgin Atlantic Flying Club",
